@@ -14,7 +14,8 @@ public class MainActivity extends Activity {
     private LinearLayout body, summary, offers; private TextView status; private final Handler handler=new Handler(Looper.getMainLooper());
     private final Runnable tick=new Runnable(){public void run(){refresh();handler.postDelayed(this,60000);}};
     @Override public void onCreate(Bundle b){super.onCreate(b);ScrollView sc=new ScrollView(this);body=new LinearLayout(this);body.setOrientation(1);body.setPadding(dp(18),dp(40),dp(18),dp(32));body.setBackgroundColor(Color.rgb(244,247,250));sc.setFillViewport(true);sc.addView(body);setContentView(sc);
-        label(body,"GENESIS Survey",29);label(body,"Monitor ankiet • wersja 1.0",15);status=label(body,"",15);
+        label(body,"GENESIS Survey",29);label(body,"Ankiety i zadania • wersja 2.0",15);status=label(body,"",15);
+        button(body,"Agent automatyczny – zadania AI",()->startActivity(new Intent(this,AgentActivity.class)));
         button(body,"Włącz dostęp do powiadomień",()->startActivity(new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)));
         label(body,"Dostęp jest szeroki w Androidzie, ale aplikacja filtruje tylko AttaPoll i Prime Opinion. Zapisuje lokalnie kwotę, czas i identyfikator, nie treść powiadomień.",14);
         button(body,"Otwórz AttaPoll",()->open(SurveyLogic.ATTA));button(body,"Otwórz Prime Opinion",()->open(SurveyLogic.PRIME));
